@@ -46,14 +46,22 @@ All elements are distinct.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 13 ms (beats 82.86%)  
-**Memory:** 32.7 MB (beats 78.30%)  
-**Submitted:** 2026-12-17T10:27:02.684Z  
+**Runtime:** 17 ms (beats 54.78%)  
+**Memory:** 32.9 MB (beats 64.36%)  
+**Submitted:** 2026-12-17T10:27:16.421Z  
 
 ```py
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
-        return len(nums) != len(set(nums))
+        seen = set()
+
+        for num in nums:
+            if num in seen:
+                return True
+
+            seen.add(num)
+
+        return False
 ```
 
 ---
