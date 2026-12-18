@@ -46,8 +46,8 @@ Only 1771 contains an even number of digits.
 
 **Language:** Python  
 **Runtime:** 1 ms (beats 74.77%)  
-**Memory:** 19.3 MB (beats 26.45%)  
-**Submitted:** 2026-12-18T10:48:58.324Z  
+**Memory:** 19.2 MB (beats 60.38%)  
+**Submitted:** 2026-12-18T11:02:05.259Z  
 
 ```py
 class Solution:
