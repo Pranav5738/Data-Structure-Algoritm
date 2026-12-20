@@ -42,9 +42,9 @@ The character `'l'` at index 0 is the first character that does not occur at any
 ## Solution
 
 **Language:** Python  
-**Runtime:** 73 ms (beats 47.84%)  
-**Memory:** 19.4 MB (beats 75.32%)  
-**Submitted:** 2026-12-19T12:56:51.364Z  
+**Runtime:** 70 ms (beats 57.27%)  
+**Memory:** 19.6 MB (beats 21.27%)  
+**Submitted:** 2026-12-20T14:33:10.026Z  
 
 ```py
 class Solution:
