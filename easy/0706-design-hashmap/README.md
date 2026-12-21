@@ -47,9 +47,9 @@ myHashMap.get(2);    // return -1 (i.e., not found), The map is now [[1,1]]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 72 ms (beats 82.23%)  
-**Memory:** 22.9 MB (beats 66.57%)  
-**Submitted:** 2026-12-21T10:03:19.151Z  
+**Runtime:** 76 ms (beats 74.59%)  
+**Memory:** 23 MB (beats 45.77%)  
+**Submitted:** 2026-12-21T10:04:24.951Z  
 
 ```py
 class MyHashMap:
@@ -81,13 +81,6 @@ class MyHashMap:
                 self.buckets[index].pop(i)
                 return
         
-
-
-# Your MyHashMap object will be instantiated and called as such:
-# obj = MyHashMap()
-# obj.put(key,value)
-# param_2 = obj.get(key)
-# obj.remove(key)
 ```
 
 ---
