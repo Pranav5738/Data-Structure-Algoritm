@@ -27,10 +27,3 @@ class MyHashMap:
                 self.buckets[index].pop(i)
                 return
         
-
-
-# Your MyHashMap object will be instantiated and called as such:
-# obj = MyHashMap()
-# obj.put(key,value)
-# param_2 = obj.get(key)
-# obj.remove(key)
