@@ -43,9 +43,9 @@ Output: [[2,2,2,2]]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 711 ms (beats 7.64%)  
-**Memory:** 19.4 MB (beats 8.09%)  
-**Submitted:** 2026-12-23T18:04:54.688Z  
+**Runtime:** 409 ms (beats 35.83%)  
+**Memory:** 19.3 MB (beats 49.71%)  
+**Submitted:** 2026-12-23T18:05:05.332Z  
 
 ```py
 class Solution:
