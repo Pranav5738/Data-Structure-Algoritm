@@ -49,9 +49,9 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms (beats 100.00%)  
+**Runtime:** 1 ms (beats 21.05%)  
 **Memory:** 19.2 MB (beats 25.92%)  
-**Submitted:** 2026-12-23T18:07:46.033Z  
+**Submitted:** 2026-12-23T18:10:28.944Z  
 
 ```py
 class Solution:
