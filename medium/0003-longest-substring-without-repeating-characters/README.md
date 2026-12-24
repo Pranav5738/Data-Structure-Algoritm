@@ -48,26 +48,29 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** Python  
-**Runtime:** 215 ms (beats 49.13%)  
-**Memory:** 19.8 MB (beats 84.22%)  
-**Submitted:** 2026-12-16T11:04:44.728Z  
+**Runtime:** 206 ms (beats 64.14%)  
+**Memory:** 19.7 MB (beats 84.07%)  
+**Submitted:** 2026-12-24T18:10:49.457Z  
 
 ```py
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        char_set = set()
+
+        seen = set()
         left = 0
-        max_length = 0
+        max_len = 0
 
         for right in range(len(s)):
-            while s[right] in char_set:
-                char_set.remove(s[left])
+
+            while s[right] in seen:
+                seen.remove(s[left])
                 left += 1
 
-            char_set.add(s[right])
-            max_length = max(max_length, right - left + 1)
+            seen.add(s[right])
 
-        return max_length
+            max_len = max(max_len, right - left + 1)
+
+        return max_len
 ```
 
 ---
