@@ -1,19 +1,45 @@
 class Solution:
     def flipLights(self, n: int, presses: int) -> int:
 
-        if presses == 0:
-            return 1
+        bulbs = min(n, 6)
+        seen = set()
 
-        if n == 1:
-            return 2
+        for mask in range(16):
 
-        if n == 2:
-            return 3 if presses == 1 else 4
+            # Count switches pressed an odd number of times
+            bits = bin(mask).count('1')
 
-        if presses == 1:
-            return 4
+            if bits > presses:
+                continue
 
-        if presses == 2:
-            return 7
+            # Remaining presses must be even
+            if (presses - bits) % 2 != 0:
+                continue
 
-        return 8
+            state = []
+
+            for i in range(bulbs):
+
+                light = 1
+
+                # Switch 1: Flip all
+                if mask & 1:
+                    light ^= 1
+
+                # Switch 2: Flip even positions
+                if mask & 2 and (i + 1) % 2 == 0:
+                    light ^= 1
+
+                # Switch 3: Flip odd positions
+                if mask & 4 and (i + 1) % 2 == 1:
+                    light ^= 1
+
+                # Switch 4: Flip positions 1, 4, 7...
+                if mask & 8 and (i + 1) % 3 == 1:
+                    light ^= 1
+
+                state.append(light)
+
+            seen.add(tuple(state))
+
+        return len(seen)
