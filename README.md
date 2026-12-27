@@ -21,7 +21,8 @@
 | **🟢 Easy** | 26 |
 | **🟡 Medium** | 23 |
 | **🔴 Hard** | 3 |
-| **🔥 Current Streak** | 1 days |
+| **🔥 Current Streak** | 12 days |
+
 | **🕒 Last Synced** | 12/27/2026 |
 
 ### 💻 Languages Breakdown
