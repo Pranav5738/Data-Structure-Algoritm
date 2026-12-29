@@ -1,33 +1,39 @@
+from typing import List
+
 class Solution:
-    def maxProfit(self, n: int, edges: List[List[int]], score: List[int]) -> int:
+    def findFarmland(self, land: List[List[int]]) -> List[List[int]]:
 
-        need = [0] * n
+        m, n = len(land), len(land[0])
+        ans = []
 
-        for u, v in edges:
-            need[v] |= (1 << u)
+        def dfs(r, c):
+            if r < 0 or c < 0 or r >= m or c >= n or land[r][c] == 0:
+                return
 
-        dp = [-1] * (1 << n)
-        dp[0] = 0
+            land[r][c] = 0
 
-        for mask in range(1 << n):
+            dfs(r + 1, c)
+            dfs(r - 1, c)
+            dfs(r, c + 1)
+            dfs(r, c - 1)
 
-            if dp[mask] == -1:
-                continue
+        for i in range(m):
+            for j in range(n):
 
-            pos = mask.bit_count() + 1
+                if land[i][j] == 1:
 
-            for i in range(n):
+                    r1, c1 = i, j
 
-                if mask & (1 << i):
-                    continue
+                    r2, c2 = i, j
 
-                if (mask & need[i]) == need[i]:
+                    while r2 + 1 < m and land[r2 + 1][j] == 1:
+                        r2 += 1
 
-                    new_mask = mask | (1 << i)
+                    while c2 + 1 < n and land[i][c2 + 1] == 1:
+                        c2 += 1
 
-                    dp[new_mask] = max(
-                        dp[new_mask],
-                        dp[mask] + score[i] * pos
-                    )
+                    ans.append([r1, c1, r2, c2])
 
-        return dp[-1]
+                    dfs(i, j)
+
+        return ans
