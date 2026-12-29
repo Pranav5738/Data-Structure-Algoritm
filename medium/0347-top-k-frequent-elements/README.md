@@ -44,9 +44,9 @@ Python3
 ## Solution
 
 **Language:** Python  
-**Runtime:** 11 ms (beats 24.10%)  
-**Memory:** 24.8 MB (beats 7.25%)  
-**Submitted:** 2026-12-29T18:05:23.130Z  
+**Runtime:** 10 ms (beats 28.50%)  
+**Memory:** 24.9 MB (beats 7.25%)  
+**Submitted:** 2026-12-29T18:06:04.090Z  
 
 ```py
 from typing import List
