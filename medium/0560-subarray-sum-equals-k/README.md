@@ -39,28 +39,31 @@ Output: 2
 ## Solution
 
 **Language:** Python  
-**Runtime:** 32 ms (beats 65.45%)  
-**Memory:** 21.6 MB (beats 90.61%)  
-**Submitted:** 2026-12-24T18:12:10.850Z  
+**Runtime:** 30 ms (beats 82.81%)  
+**Memory:** 21.8 MB (beats 53.58%)  
+**Submitted:** 2026-12-29T18:07:14.813Z  
 
 ```py
+from typing import List
+
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
 
-        count = {0: 1}
+        count = 0
         prefix_sum = 0
-        ans = 0
+
+        hashmap = {0: 1}
 
         for num in nums:
 
             prefix_sum += num
 
-            if prefix_sum - k in count:
-                ans += count[prefix_sum - k]
+            if prefix_sum - k in hashmap:
+                count += hashmap[prefix_sum - k]
 
-            count[prefix_sum] = count.get(prefix_sum, 0) + 1
+            hashmap[prefix_sum] = hashmap.get(prefix_sum, 0) + 1
 
-        return ans
+        return count
 ```
 
 ---
