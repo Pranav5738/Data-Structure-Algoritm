@@ -44,32 +44,19 @@ Python3
 ## Solution
 
 **Language:** Python  
-**Runtime:** 10 ms (beats 28.50%)  
-**Memory:** 24.9 MB (beats 7.25%)  
-**Submitted:** 2026-12-29T18:06:04.090Z  
+**Runtime:** 3 ms (beats 93.01%)  
+**Memory:** 23.2 MB (beats 25.91%)  
+**Submitted:** 2026-12-31T18:14:26.447Z  
 
 ```py
-from typing import List
 from collections import Counter
+import heapq
 
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        freq = Counter(nums)
 
-        count = Counter(nums)
-
-        bucket = [[] for _ in range(len(nums) + 1)]
-
-        for num, freq in count.items():
-            bucket[freq].append(num)
-
-        result = []
-
-        for i in range(len(bucket) - 1, 0, -1):
-            for num in bucket[i]:
-                result.append(num)
-
-                if len(result) == k:
-                    return result
+        return heapq.nlargest(k, freq.keys(), key=freq.get)
 ```
 
 ---
