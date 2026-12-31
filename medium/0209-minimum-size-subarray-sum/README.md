@@ -50,30 +50,26 @@ Output: 0
 ## Solution
 
 **Language:** Python  
-**Runtime:** 16 ms (beats 77.78%)  
-**Memory:** 30.4 MB (beats 86.69%)  
-**Submitted:** 2026-12-24T18:10:29.232Z  
+**Runtime:** 16 ms (beats 77.03%)  
+**Memory:** 30.8 MB (beats 14.39%)  
+**Submitted:** 2026-12-31T18:13:29.543Z  
 
 ```py
 class Solution:
     def minSubArrayLen(self, target: int, nums: List[int]) -> int:
-
         left = 0
         total = 0
-        min_len = float('inf')
+        result = float('inf')
 
         for right in range(len(nums)):
-
             total += nums[right]
 
             while total >= target:
-                min_len = min(min_len, right - left + 1)
-
+                result = min(result, right - left + 1)
                 total -= nums[left]
                 left += 1
 
-        return 0 if min_len == float('inf') else min_len
-        
+        return 0 if result == float('inf') else result
 ```
 
 ---
