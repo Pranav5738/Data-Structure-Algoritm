@@ -45,32 +45,27 @@ Output: [0,0,9,0,0]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 19 ms (beats 70.21%)  
-**Memory:** 25.4 MB (beats 62.64%)  
-**Submitted:** 2026-12-29T18:06:25.676Z  
+**Runtime:** 20 ms (beats 64.30%)  
+**Memory:** 25.1 MB (beats 87.16%)  
+**Submitted:** 2027-01-01T16:38:43.670Z  
 
 ```py
-from typing import List
-
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
-
         n = len(nums)
-        ans = [1] * n
+        result = [1] * n
 
         prefix = 1
-
         for i in range(n):
-            ans[i] = prefix
+            result[i] = prefix
             prefix *= nums[i]
 
         suffix = 1
-
         for i in range(n - 1, -1, -1):
-            ans[i] *= suffix
+            result[i] *= suffix
             suffix *= nums[i]
 
-        return ans
+        return result
 ```
 
 ---
