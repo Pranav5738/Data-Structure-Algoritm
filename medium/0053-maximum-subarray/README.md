@@ -13,7 +13,8 @@ Python3
 **Example 1:**
 
 ```
-Input:nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]Output: 6
+Input: nums = [-2,1,-3,4,-1,2,1,-5,4]
+Output: 6
 Explanation: The subarray [4,-1,2,1] has the largest sum 6.
 
 ```
@@ -21,7 +22,8 @@ Explanation: The subarray [4,-1,2,1] has the largest sum 6.
 **Example 2:**
 
 ```
-Input:nums = [1]Output: 1
+Input: nums = [1]
+Output: 1
 Explanation: The subarray [1] has the largest sum 1.
 
 ```
@@ -29,7 +31,8 @@ Explanation: The subarray [1] has the largest sum 1.
 **Example 3:**
 
 ```
-Input:nums = [5, 4, -1, 7, 8]Output: 23
+Input: nums = [5,4,-1,7,8]
+Output: 23
 Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
 ```
@@ -48,22 +51,21 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 44 ms (beats 34.76%)  
-**Memory:** 31.3 MB (beats 28.30%)  
-**Submitted:** 2026-12-19T10:31:09.446Z  
+**Runtime:** 45 ms (beats 29.03%)  
+**Memory:** 31.8 MB (beats 10.19%)  
+**Submitted:** 2027-01-01T16:38:27.057Z  
 
 ```py
 class Solution:
-    def maxSubArray(self, nums: list[int]) -> int:
-        max_sum = nums[0]
-        current_sum = nums[0]
+    def maxSubArray(self, nums: List[int]) -> int:
+        curr = nums[0]
+        maxi = nums[0]
 
         for i in range(1, len(nums)):
-            current_sum = max(nums[i], current_sum+ nums[i])
-            max_sum = max(max_sum, current_sum)
+            curr = max(nums[i], curr + nums[i])
+            maxi = max(maxi, curr)
 
-        return max_sum
-        
+        return maxi
 ```
 
 ---
